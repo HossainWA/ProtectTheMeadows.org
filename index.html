@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 <link rel="stylesheet" href="css/landing.css?v=6">
 <script src="js/site.js" defer></script>
 <script src="js/landing.js?v=6" defer></script>
 <script src="js/photo-meadow.js?v=6" defer></script>
 <script src="js/survey-config.js?v=2" defer></script>
-<script src="js/keepers.js?v=2" defer></script>
+<script src="js/keepers.js?v=3" defer></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -28,6 +28,7 @@
   <div class="survey-cta">
     <a class="btn warn" href="survey.html">Take our 1-minute survey</a>
     <p>Answer before you explore this page.</p>
+    <p class="taken" id="survey-count" aria-live="polite" hidden></p>
   </div>
   <h1 class="hero-xl"><span>One step.</span><span class="c-orange">Decades to heal.</span></h1>
   <p class="lede">Wildflowers get a few weeks a year to grow. Stay on the trail and they keep coming back.</p>

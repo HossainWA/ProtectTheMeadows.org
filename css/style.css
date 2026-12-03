@@ -182,3 +182,7 @@ tr:last-child td{border-bottom:0}
   .mg-hero .checklist{width:fit-content;max-width:100%;margin-inline:auto}
   .mg-hero .pic.tall img{height:520px}
 }
+
+/* how many people finished the survey */
+.taken,.survey-cta .taken{margin:10px 0 0;text-align:center;font-weight:800;font-size:16px;color:var(--green)}
+.taken[hidden]{display:none}

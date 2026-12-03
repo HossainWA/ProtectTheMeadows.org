@@ -158,6 +158,15 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, manual); else manual();
   });
 
+  // On the welcome page: how many people have finished the survey so far.
+  var showCount = function (n) {
+    var el = document.getElementById("survey-count");
+    if (!el || typeof n !== "number" || n < 1) return;
+    el.textContent = n === 1 ? "1 visitor has taken it so far" : n.toLocaleString("en-US") + " visitors have taken it so far";
+    el.hidden = false;
+  };
+  if (endpoint) fetch(endpoint).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) showCount(j.surveys); }).catch(function () {});
+
   // If the page was closed partway, carry on from the same step.
   if ((state.step === "learn" || state.step === "after" || state.step === "done") && !state.before) state = fresh();
   if (state.step === "done" && !state.after) state = fresh();

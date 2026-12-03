@@ -32,10 +32,18 @@
     if (title) title.textContent = "Thank you, meadow keeper";
   }
 
+  // also fills in how many people finished the survey, from the same answer
+  var surveys = function (n) {
+    var el = document.getElementById("survey-count");
+    if (!el || typeof n !== "number" || n < 1) return;
+    el.textContent = n === 1 ? "1 visitor has taken it so far" : n.toLocaleString("en-US") + " visitors have taken it so far";
+    el.hidden = false;
+  };
+
   function ask(options) {
     return fetch(endpoint, options)
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j || !j.ok || typeof j.keepers !== "number") throw new Error("no count"); return j.keepers; });
+      .then(function (j) { if (j) surveys(j.surveys); if (!j || !j.ok || typeof j.keepers !== "number") throw new Error("no count"); return j.keepers; });
   }
 
   // If saving fails, nothing breaks: it is tried again on the next visit.
