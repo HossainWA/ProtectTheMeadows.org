@@ -1,0 +1,45 @@
+/* Styles that ONLY map.html uses. */
+.mapcard{border:4px solid var(--line);border-radius:32px;background:var(--surface);padding:clamp(12px,2.5vw,26px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;justify-content:center}
+.controls label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.controls label b{color:var(--ink);font-family:var(--font-display);font-weight:400;font-size:24px;letter-spacing:.02em}
+.controls .slider{flex:1 1 220px;min-width:0}
+.controls input[type=range]{width:100%;accent-color:var(--orange-bg);min-height:28px}
+.controls select{font:inherit;font-weight:600;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--surface);border:3px solid var(--line);border-radius:999px;padding:8px 12px;max-width:100%}
+.seg{display:flex;gap:6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.total{text-align:center;font-weight:600;font-size:18px}
+.total b{color:var(--orange);font-family:var(--font-display);font-weight:400;font-size:clamp(24px,4vw,36px);letter-spacing:.02em;text-transform:uppercase}
+.map svg{display:block;width:100%;height:auto}
+.map .loading{text-align:center;font-weight:800;padding:60px 0;margin:0}
+.shape{stroke:#3d4f43;stroke-width:.6;cursor:pointer;transition:fill .25s}
+.shape:hover{stroke-width:1.8}
+.shape.chosen{stroke:#14231a;stroke-width:3}
+.num{font:800 12px var(--font-body);fill:#14231a;text-anchor:middle;pointer-events:none}
+.num.light{fill:#fff}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:13px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i,.ranks i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--line);flex:none}
+.legend i.nodata{background:repeating-linear-gradient(45deg,#fff 0 3px,#b9c2bc 3px 5px)}
+.detail{border:3px dashed var(--line);border-radius:20px;padding:14px;text-align:center;font-weight:600;display:flex;flex-direction:column;gap:4px}
+.detail b{font-family:var(--font-display);font-weight:400;font-size:30px;text-transform:uppercase;line-height:1}
+.detail em{font-style:normal;color:var(--orange);font-weight:800}
+.ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ranks h3{font-size:22px;margin:0 0 6px;text-align:center}
+.ranks button{display:flex;width:100%;align-items:center;gap:8px;border-width:2px;border-radius:14px;padding:6px 12px;margin-bottom:6px;font-size:14px;text-align:left}
+.ranks strong{margin-left:auto}
+.ranks p{text-align:center;font-size:14px}
+.src{max-width:80ch;margin:10px auto 0;text-align:center}
+
+/* before and after photo: the range input sits invisibly over the whole picture */
+.compare{--split:50%;position:relative;margin:0 auto;max-width:900px;border:4px solid var(--line);border-radius:28px;overflow:hidden;line-height:0}
+.compare img{display:block;width:100%;height:auto}
+.compare img.top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare .handle{position:absolute;top:0;bottom:0;left:var(--split);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.compare .handle::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#14231a;border:3px solid #14231a;display:grid;place-items:center;font:800 22px var(--font-body);line-height:1}
+.compare .tag{position:absolute;top:12px;background:#14231a;color:#fff;border-radius:999px;padding:6px 14px;font:800 16px var(--font-body);line-height:1.2;pointer-events:none}
+.compare .tag.left{left:12px}.compare .tag.right{right:12px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.compare input:focus-visible ~ .handle,.compare:focus-within .handle::after{outline:3px solid var(--blue);outline-offset:3px}
+
+@media (max-width:600px){.ranks{grid-template-columns:minmax(0,1fr)}.num{display:none}.controls .pick{width:100%}}

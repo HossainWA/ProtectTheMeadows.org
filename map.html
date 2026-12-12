@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Maps of how meadow and pasture land has changed by country and US state, and Mount Rainier's Paradise meadows from the air.">
+<title>Meadow Map | Protect The Meadows</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/map.css">
+<script src="js/site.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+<script src="js/meadow-map.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+<section class="wrap page-head">
+  <div class="eyebrow">Meadow map</div>
+  <h1>Where are the <span class="c-orange">meadows going?</span></h1>
+  <p class="lede">See what changed where you live. Pick a place, then press play.</p>
+</section>
+
+<section class="wrap" aria-labelledby="us-h">
+  <h2 id="us-h">The United States</h2>
+  <p class="sub">Pasture and rangeland on private, state and tribal land, compared with 1982.</p>
+  <div class="mapcard" id="us-map">
+    <div class="controls">
+      <button type="button" class="good play">Play 1982 to 2022</button>
+      <label class="slider"><span>Year <b class="yearnow">2022</b></span><input type="range" class="year" id="us-year"></label>
+      <label class="pick"><span>Find your state</span><select class="place" id="us-place"></select></label>
+    </div>
+    <div class="total" aria-live="polite"></div>
+    <div class="map"><p class="loading">Loading the map...</p></div>
+    <div class="legend"></div>
+    <div class="detail" aria-live="polite">Tap a state to see its numbers.</div>
+    <div class="ranks"></div>
+  </div>
+  <p class="src">Source: <a href="https://www.nrcs.usda.gov/nri" target="_blank" rel="noopener">USDA National Resources Inventory, 2022 Summary Report</a>. Federal land, including national parks, is not counted, and Alaska is not surveyed. Pasture and rangeland are wider than wildflower meadows.</p>
+</section>
+
+<section class="wrap" aria-labelledby="world-h">
+  <h2 id="world-h">The world</h2>
+  <p class="sub">Land that countries report as permanent meadows and pastures.</p>
+  <div class="mapcard" id="world-map">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Compare with">
+        <button type="button" data-base="2014">10 years</button>
+        <button type="button" data-base="2004">20 years</button>
+        <button type="button" data-base="1994">30 years</button>
+      </div>
+      <button type="button" class="good play">Play</button>
+      <label class="slider"><span>Year <b class="yearnow">2024</b></span><input type="range" class="year" id="world-year"></label>
+      <label class="pick"><span>Find a country</span><select class="place" id="world-place"></select></label>
+    </div>
+    <div class="total" aria-live="polite"></div>
+    <div class="map"><p class="loading">Loading the map...</p></div>
+    <div class="legend"></div>
+    <div class="detail" aria-live="polite">Tap a country to see its numbers.</div>
+    <div class="ranks"></div>
+  </div>
+  <p class="src">Source: <a href="https://www.fao.org/faostat/en/#data/RL" target="_blank" rel="noopener">FAOSTAT, Land Use</a>. This includes grazed farmland, and it says nothing about how healthy the land is. Some sudden jumps come from a country changing how it counts, and these numbers will not match the US survey above, which counts different land.</p>
+</section>
+
+<section class="wrap" aria-labelledby="air-h">
+  <h2 id="air-h">Paradise from the air</h2>
+  <p class="sub">Mount Rainier National Park, in 2009 and 2023. Drag the handle and follow the trails.</p>
+  <figure class="compare" id="compare">
+    <img src="images/paradise-2009.jpg" alt="Aerial photo of Paradise meadows in 2009: green meadows crossed by pale trails, with the visitor buildings and parking lot" width="1200" height="1096">
+    <img class="top" src="images/paradise-2023.jpg" alt="Aerial photo of the same place in 2023" width="1200" height="1096">
+    <span class="tag left">2023</span><span class="tag right">2009</span>
+    <div class="handle" aria-hidden="true"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Show more of 2023 or 2009" id="compare-range">
+  </figure>
+  <p class="src">Photos: USDA National Agriculture Imagery Program, public domain. The colors differ because the photos were taken in different light. From this height we cannot tell whether unofficial trails grew or shrank.</p>
+</section>
+
+<section class="wrap" aria-labelledby="stories-h">
+  <h2 id="stories-h">Big losses to remember</h2>
+  <div class="cards">
+    <div class="card"><div class="eyebrow">Illinois and Iowa prairie</div><div class="big">99.9% <small>gone</small></div><p>Almost all of the original tallgrass prairie.</p><p class="src"><a href="https://webharvest.gov/peth04/20041015202840/http://www.npwrc.usgs.gov/resource/2000/grlands/grlands.htm" target="_blank" rel="noopener">US Geological Survey (Samson and Knopf, 1994)</a></p></div>
+    <div class="card"><div class="eyebrow">England and Wales</div><div class="big">97% <small>gone</small></div><p>Wildflower meadows lost since the 1930s.</p><p class="src"><a href="https://www.plantlife.org.uk/why-are-meadows-so-important/" target="_blank" rel="noopener">Plantlife</a></p></div>
+    <div class="card"><div class="eyebrow">South Puget Sound</div><div class="big">3% <small>left</small></div><p>Of the native prairie meadows close to our home.</p><p class="src"><a href="https://wdfw.wa.gov/species-habitats/ecosystems/westside-prairie" target="_blank" rel="noopener">Washington Dept. of Fish and Wildlife</a></p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="callout green">
+    <div>
+      <h3>Your step matters here too</h3>
+      <p>Stay on the trail, and tell us what you think.</p>
+    </div>
+    <div class="btns"><a class="btn" href="survey.html">Take our 1-minute survey</a><a class="btn" href="index.html#thx-h">Become a meadow keeper</a></div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>
