@@ -8,7 +8,7 @@
   var PAGES = [
     { title: "Home",        href: "index.html" },
     { title: "MeadowGuard", href: "meadowguard.html" },
-    { title: "Meadow Map",  href: "map.html" },
+    { title: "Meadows Then & Now", href: "map.html" },
     { title: "Our Team",    href: "team.html" }
     // Add your page here. Remember the comma at the end of the line above it.
     // Example:  { title: "Research", href: "research.html" }
