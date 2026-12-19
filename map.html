@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=3">
-<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/map.css?v=2">
 <script src="js/site.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
-<script src="js/meadow-map.js" defer></script>
+<script src="js/meadow-map.js?v=2" defer></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -24,6 +24,38 @@
   <div class="eyebrow">Maps and photos</div>
   <h1>Meadows <span class="c-orange">Then &amp; Now</span></h1>
   <p class="lede">See how meadows and grasslands have changed where you live.</p>
+</section>
+
+<section class="wrap" aria-labelledby="wa-h">
+  <h2 id="wa-h">Washington, our home</h2>
+  <p class="sub">Pastureland on farms in each county, 2022 compared with 2017.</p>
+  <div class="mapcard" id="wa-map">
+    <div class="controls">
+      <label class="pick"><span>Find your county</span><select class="place" id="wa-place"></select></label>
+    </div>
+    <div class="total" aria-live="polite"></div>
+    <div class="map"><p class="loading">Loading the map...</p></div>
+    <div class="legend"></div>
+    <div class="detail" aria-live="polite">Tap a county to see its numbers.</div>
+    <div class="ranks"></div>
+  </div>
+  <p class="src">Source: <a href="https://www.nass.usda.gov/publications/agcensus/2022/full-report/volume-1-chapter-2-county-level/washington" target="_blank" rel="noopener">USDA 2022 Census of Agriculture, Table 8</a>. It counts pastureland that farms report, so a few large farms can change a county a lot. USDA keeps some counties private.</p>
+
+  <div class="mapcard trend" id="wa-trend">
+    <h3>Washington over 40 years</h3>
+    <p class="total">Pasture and rangeland went from <b>7.4 million acres</b> in 1982 to <b>7.1 million</b> in 2022 (-4%).</p>
+    <div class="controls"><button type="button" class="good" id="wa-play">Play 1982 to 2022</button></div>
+    <ol class="bars" id="wa-bars"></ol>
+  </div>
+  <p class="src">Source: <a href="https://www.nrcs.usda.gov/nri" target="_blank" rel="noopener">USDA National Resources Inventory</a>. This land survey shows almost no change from 2017 to 2022, while the farm census above shows a drop. They count land in different ways.</p>
+
+  <div class="callout orange">
+    <div>
+      <h3>South Puget Sound: 3% left</h3>
+      <p>Only 3% of the native prairie meadows close to our home remain.</p>
+      <p><a href="https://wdfw.wa.gov/species-habitats/ecosystems/westside-prairie" target="_blank" rel="noopener">Washington Dept. of Fish and Wildlife</a></p>
+    </div>
+  </div>
 </section>
 
 <section class="wrap" aria-labelledby="us-h">
@@ -85,7 +117,6 @@
   <div class="cards">
     <div class="card"><div class="eyebrow">Illinois and Iowa prairie</div><div class="big">99.9% <small>gone</small></div><p>Almost all of the original tallgrass prairie.</p><p class="src"><a href="https://webharvest.gov/peth04/20041015202840/http://www.npwrc.usgs.gov/resource/2000/grlands/grlands.htm" target="_blank" rel="noopener">US Geological Survey (Samson and Knopf, 1994)</a></p></div>
     <div class="card"><div class="eyebrow">England and Wales</div><div class="big">97% <small>gone</small></div><p>Wildflower meadows lost since the 1930s.</p><p class="src"><a href="https://www.plantlife.org.uk/why-are-meadows-so-important/" target="_blank" rel="noopener">Plantlife</a></p></div>
-    <div class="card"><div class="eyebrow">South Puget Sound</div><div class="big">3% <small>left</small></div><p>Of the native prairie meadows close to our home.</p><p class="src"><a href="https://wdfw.wa.gov/species-habitats/ecosystems/westside-prairie" target="_blank" rel="noopener">Washington Dept. of Fish and Wildlife</a></p></div>
   </div>
 </section>
 

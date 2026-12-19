@@ -43,3 +43,15 @@
 .compare input:focus-visible ~ .handle,.compare:focus-within .handle::after{outline:3px solid var(--blue);outline-offset:3px}
 
 @media (max-width:600px){.ranks{grid-template-columns:minmax(0,1fr)}.num{display:none}.controls .pick{width:100%}}
+
+/* Washington over 40 years */
+.trend{margin-top:28px}
+.trend h3{text-align:center}
+.trend .total{margin:0}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bars li{display:grid;grid-template-columns:3.2em minmax(0,1fr) 10.5em;gap:10px;align-items:center;font-size:14px;font-weight:800}
+.bars i{display:block;height:20px;width:var(--w);border-radius:6px;background:var(--good-bg);transition:width .45s}
+.bars b{font-weight:600;text-align:right}
+.bars li.waiting i{width:0}.bars li.waiting b{visibility:hidden}
+.callout a{color:inherit}
+@media (max-width:600px){.bars li{grid-template-columns:3em minmax(0,1fr) 5.5em;font-size:13px}}

@@ -48,8 +48,7 @@
       shapes.filter(function (f) { return o.key(f) === chosen; }).raise();
       if (labels) labels.text(function (f) { var p = value(o.key(f), year); return p === null ? "" : sign(Math.round(p)); })
         .classed("light", function (f) { var p = value(o.key(f), year); return p !== null && (p < -15 || p >= 15); });
-      q(".yearnow").textContent = year;
-      slider.value = o.years.indexOf(year);
+      if (slider) { q(".yearnow").textContent = year; slider.value = o.years.indexOf(year); }
       var t = o.total(year, base), tp = pct(t[0], t[1]);
       q(".total").innerHTML = year === base ? "Starting point: <b>" + base + "</b>. Press play to see what changed."
         : "<b>" + (tp < 0 ? big((t[0] - t[1]) * o.unit) + " " + o.unitName + " less" : big((t[1] - t[0]) * o.unit) + " " + o.unitName + " more") + "</b> " + o.where + " in " + year + " than in " + base + " (" + sign(tp) + ")";
@@ -63,7 +62,7 @@
       box.textContent = "";
       var h = document.createElement("b"); h.textContent = v ? v.name : select.options[select.selectedIndex].text; box.appendChild(h);
       var line = document.createElement("span");
-      line.textContent = p === null ? "No comparable numbers for these years."
+      line.textContent = p === null ? (o.noData || "No comparable numbers for these years.")
         : sign(p) + " · " + big(v.v[base] * o.unit) + " " + o.unitName + " in " + base + ", " + big(v.v[year] * o.unit) + " in " + year;
       box.appendChild(line);
       if (p !== null && p <= -1) {
@@ -95,19 +94,19 @@
     }
 
     function pick(k) { chosen = k || null; select.value = k || ""; if (!chosen) q(".detail").textContent = o.prompt; paint(); }
-    function stop() { if (timer) clearInterval(timer); timer = null; play.textContent = o.playText(base); }
+    function stop() { if (timer) clearInterval(timer); timer = null; if (play) play.textContent = o.playText(base); }
     function setBase(b) {
       stop(); base = b; year = o.years[o.years.length - 1];
       var usable = o.years.filter(function (y) { return y >= base; });
-      slider.min = o.years.indexOf(usable[0]);
+      if (slider) slider.min = o.years.indexOf(usable[0]);
       root.querySelectorAll("[data-base]").forEach(function (btn) { btn.setAttribute("aria-pressed", String(+btn.dataset.base === base)); });
-      play.textContent = o.playText(base);
+      if (play) play.textContent = o.playText(base);
       paint();
     }
 
-    slider.max = o.years.length - 1; slider.step = 1;
-    slider.addEventListener("input", function () { stop(); year = o.years[+slider.value]; paint(); });
-    play.addEventListener("click", function () {
+    if (slider) slider.max = o.years.length - 1;
+    if (slider) slider.addEventListener("input", function () { stop(); year = o.years[+slider.value]; paint(); });
+    if (play) play.addEventListener("click", function () {
       if (timer) { stop(); return; }
       year = base; paint(); play.textContent = "Pause";
       var i = o.years.indexOf(base);
@@ -130,7 +129,47 @@
 
   function fail(id) { var p = document.querySelector("#" + id + " .loading"); if (p) p.textContent = "The map could not load. Check your internet connection and refresh."; }
 
-  if (!window.d3 || !window.topojson) { fail("us-map"); fail("world-map"); return; }
+  // Washington over 40 years: one bar for each survey
+  var bars = document.getElementById("wa-bars"), waPlay = document.getElementById("wa-play"), waTimer = null;
+  if (bars) fetch("data/meadows.json").then(function (r) { return r.json(); }).then(function (d) {
+    var v = d.us.Washington, max = Math.max.apply(null, Object.keys(v).map(function (y) { return v[y]; }));
+    Object.keys(v).forEach(function (y) {
+      var li = document.createElement("li"), year = document.createElement("span"), track = document.createElement("i"), num = document.createElement("b");
+      year.textContent = y;
+      track.style.setProperty("--w", (v[y] / max * 100) + "%");
+      num.textContent = (v[y] / 1000).toFixed(2) + " million acres";
+      li.appendChild(year); li.appendChild(track); li.appendChild(num); bars.appendChild(li);
+    });
+    waPlay.addEventListener("click", function () {
+      if (waTimer) return;
+      var items = bars.children, i = 0;
+      Array.prototype.forEach.call(items, function (li) { li.classList.add("waiting"); });
+      waTimer = setInterval(function () {
+        items[i++].classList.remove("waiting");
+        if (i >= items.length) { clearInterval(waTimer); waTimer = null; }
+      }, 500);
+    });
+  }).catch(function () {});
+
+  if (!window.d3 || !window.topojson) { fail("wa-map"); fail("us-map"); fail("world-map"); return; }
+
+  Promise.all([fetch("data/washington.json").then(function (r) { return r.json(); }), d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-10m.json")]).then(function (a) {
+    var d = a[0], values = {};
+    Object.keys(d.counties).forEach(function (c) { values[c] = { name: c + " County", v: d.counties[c] }; });
+    var features = topojson.feature(a[1], a[1].objects.counties).features.filter(function (f) { return String(f.id).slice(0, 2) === "53"; });
+    // USDA leaves a number out when showing it would reveal a single farm
+    Object.keys(values).forEach(function (c) { ["2017", "2022"].forEach(function (y) { if (values[c].v[y] === null) delete values[c].v[y]; }); });
+    makeMap(document.getElementById("wa-map"), {
+      values: values, features: features, projection: d3.geoConicConformal().parallels([45.8, 48.5]).rotate([120.5, 0]), height: 620, labels: true,
+      key: function (f) { return f.properties.name; }, name: function (f) { return f.properties.name + " County"; },
+      years: [2017, 2022], base: 2017,
+      total: function (y, b) { return [d.state[b], d.state[y]]; },
+      unit: 1, unitName: "acres", where: "of farm pastureland in Washington", pitch: 1.76, minimum: 5000,
+      noData: "USDA keeps this county's number private.",
+      prompt: "Tap a county to see its numbers.", label: "Map of Washington counties colored by how much farm pastureland changed",
+      playText: function () { return ""; }
+    });
+  }).catch(function () { fail("wa-map"); });
   var data = fetch("data/meadows.json").then(function (r) { return r.json(); });
 
   Promise.all([data, d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json")]).then(function (a) {
