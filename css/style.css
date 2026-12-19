@@ -186,3 +186,6 @@ tr:last-child td{border-bottom:0}
 /* how many people finished the survey */
 .taken,.survey-cta .taken{margin:10px 0 0;text-align:center;font-weight:800;font-size:16px;color:var(--green)}
 .taken[hidden]{display:none}
+
+/* the group photo on the team page */
+.team-photo{max-width:1000px;margin:0 auto}
